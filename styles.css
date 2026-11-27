@@ -321,11 +321,6 @@ section { scroll-margin-top: 5rem; }
 .entry__years { font-size: .82rem; color: var(--accent-2); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .entry__place { display: block; font-size: .8rem; color: var(--muted); margin-top: .15rem; }
 .entry__body { position: relative; padding-left: 1.75rem; border-left: 1px solid var(--line); }
-.entry__body::before {
-  content: ""; position: absolute; left: -4.5px; top: .62rem;
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 4px var(--bg);
-}
 .entry h3 { font-size: 1.3rem; margin-bottom: .3rem; }
 .entry__org { font-size: .89rem; color: var(--muted); margin: 0 0 .8rem; }
 .entry__org b { font-weight: 700; color: var(--text); }
