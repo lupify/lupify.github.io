@@ -439,7 +439,7 @@ footer {
 .about__portrait {
   display: block; width: 100%; height: auto;
   border-radius: 0;
-  border: 1px solid var(--line);
+  border: 1px solid #000;
   background: var(--surface);
 }
 .about__body p { max-width: var(--measure); }
@@ -460,7 +460,7 @@ button.btn { font-family: inherit; line-height: inherit; cursor: pointer; }
 .kitten img {
   display: block; width: auto; height: auto;
   max-width: min(92vw, 480px); max-height: 78vh;
-  border-radius: 0; box-shadow: 0 24px 60px -20px rgba(0,0,0,.7);
+  border-radius: 0; border: 1px solid #000; box-shadow: 0 24px 60px -20px rgba(0,0,0,.7);
 }
 .kitten p { margin: .8rem 0 0; font-size: 1rem; color: #f4eef6; }
 
@@ -471,7 +471,7 @@ button.btn { font-family: inherit; line-height: inherit; cursor: pointer; }
 }
 .intro__portrait {
   display: block; width: 100%; height: auto; margin-top: .3rem;
-  border-radius: 0; border: 1px solid var(--line);
+  border-radius: 0; border: 1px solid #000;
   background: var(--surface);
 }
 @media (max-width: 640px) {
@@ -518,7 +518,7 @@ html[data-theme-shift] *::after { transition: none !important; }
 }
 .project__media {
   margin: 0; overflow: hidden;
-  border: 1px solid var(--line); border-radius: 0;
+  border: 1px solid #000; border-radius: 0;
   background: var(--surface);
 }
 .project__media img { display: block; width: 100%; height: auto; }
