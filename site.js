@@ -43,26 +43,6 @@
     });
   } catch (e) {}
 
-  // Background focus. background.js watches data-bg-blur, the same way it
-  // watches the theme and the pause state.
-  var blur = document.getElementById('blur-toggle');
-  if (blur) {
-    var syncBlur = function () {
-      var on = root.dataset.bgBlur !== 'off';
-      blur.setAttribute('aria-label',
-        on ? 'Sharpen background simulation' : 'Blur background simulation');
-    };
-    syncBlur();
-    new MutationObserver(syncBlur).observe(root,
-      { attributes: true, attributeFilter: ['data-bg-blur'] });
-
-    blur.addEventListener('click', function () {
-      var next = root.dataset.bgBlur === 'off' ? 'on' : 'off';
-      root.dataset.bgBlur = next;
-      try { localStorage.setItem('bgBlur', next); } catch (e) {}
-    });
-  }
-
   // Background animation toggle. Only present when the simulation is enabled.
   var motion = document.getElementById('motion-toggle');
   if (motion) {

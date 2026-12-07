@@ -112,17 +112,6 @@
     document.documentElement.dataset.anim = v;
   })();
 
-  // Background focus: blurred unless this visitor has sharpened it before.
-  // Set before first paint too, so the field is never laid down one way and
-  // then swapped to the other.
-  (function () {
-    var v = 'on';
-    try {
-      var stored = localStorage.getItem('bgBlur');
-      if (stored === 'on' || stored === 'off') v = stored;
-    } catch (e) {}
-    document.documentElement.dataset.bgBlur = v;
-  })();
 </script>
 
 <!-- Analytics: GoatCounter, no cookies and no consent banner needed.  Counts
@@ -133,7 +122,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=62">
+<link rel="stylesheet" href="styles.css?v=63">
 </head>
 <body>
 
@@ -161,14 +150,6 @@
         <option value="life">Conway's Life</option>
       </select>
     </label>
-    <button class="toggle" id="blur-toggle" type="button" aria-label="Sharpen background simulation">
-      <svg class="i-sharp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="5.6"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2"/>
-      </svg>
-      <svg class="i-blur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="5.6" stroke-dasharray="2.2 2.7"/><circle cx="12" cy="12" r="9.1" stroke-dasharray="1.6 3.3"/>
-      </svg>
-    </button>
     <span class="bar" aria-hidden="true"></span>
     <button class="toggle" id="motion-toggle" type="button" aria-label="Pause background animation">
       <svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -321,7 +302,7 @@
 
 </main>
 
-<script src="site.js?v=46" defer></script>
-<script src="background.js?v=42" defer></script>
+<script src="site.js?v=47" defer></script>
+<script src="background.js?v=43" defer></script>
 </body>
 </html>

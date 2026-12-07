@@ -94,26 +94,14 @@
     }
   }
 
-  // Blur is what keeps the field reading as a field rather than as pixels, so
-  // it is on by default at the radius each simulation asks for, in units of one
-  // cell.  Off shows the grid as it actually is.  The radius is worked out in
-  // allocate(), which knows the cell size; this only decides whether it gets
-  // applied, so the toggle costs nothing and never reallocates.
-  var blurPx = 0, blurOn = true;
+  // Blur is what keeps the field reading as a field rather than as pixels.
+  // The radius each simulation asks for is in units of one cell, so it is
+  // worked out in allocate(), which knows the cell size.
+  var blurPx = 0;
 
   function applyBlur() {
-    canvas.style.filter = (blurOn && blurPx > 0)
-      ? 'blur(' + blurPx.toFixed(2) + 'px)' : 'none';
+    canvas.style.filter = blurPx > 0 ? 'blur(' + blurPx.toFixed(2) + 'px)' : 'none';
   }
-
-  function readBlur() {
-    blurOn = document.documentElement.dataset.bgBlur !== 'off';
-    applyBlur();
-  }
-
-  readBlur();
-  new MutationObserver(readBlur).observe(document.documentElement,
-    { attributes: true, attributeFilter: ['data-bg-blur'] });
 
   function allocate() {
     var aspect = Math.max(canvas.clientWidth, 1) / Math.max(canvas.clientHeight, 1);
