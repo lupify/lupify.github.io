@@ -439,7 +439,6 @@ footer {
 .about__portrait {
   display: block; width: 100%; height: auto;
   border-radius: 0;
-  border: 1px solid #000;
   background: var(--surface);
 }
 .about__body p { max-width: var(--measure); }
@@ -460,23 +459,28 @@ button.btn { font-family: inherit; line-height: inherit; cursor: pointer; }
 .kitten img {
   display: block; width: auto; height: auto;
   max-width: min(92vw, 480px); max-height: 78vh;
-  border-radius: 0; border: 1px solid #000; box-shadow: 0 24px 60px -20px rgba(0,0,0,.7);
+  border-radius: 0; box-shadow: 0 24px 60px -20px rgba(0,0,0,.7);
 }
 .kitten p { margin: .8rem 0 0; font-size: 1rem; color: #f4eef6; }
 
-/* Home page: a small portrait to the left of the intro. */
+/* Home page: name, then the portrait, then the intro. Side by side on wide
+   screens; stacked on phones, where the portrait takes most of the width. */
+.intro__name {
+  font-family: var(--font-sans); font-weight: 700; letter-spacing: 0;
+  font-size: clamp(1.3rem, 2.8vw, 1.5rem); line-height: 1.25;
+  margin: 0 0 1.25rem;
+}
 .intro {
-  display: grid; grid-template-columns: 150px minmax(0, 1fr);
-  gap: clamp(1.25rem, 3.5vw, 2.25rem); align-items: start;
+  display: grid; grid-template-columns: 260px minmax(0, 1fr);
+  gap: clamp(1.25rem, 3.5vw, 2.5rem); align-items: start;
 }
 .intro__portrait {
   display: block; width: 100%; height: auto; margin-top: .3rem;
-  border-radius: 0; border: 1px solid #000;
   background: var(--surface);
 }
 @media (max-width: 640px) {
   .intro { grid-template-columns: 1fr; }
-  .intro__portrait { width: 112px; }
+  .intro__portrait { width: 88%; margin-top: 0; }
 }
 
 /* Two portraits stacked in the About page's image column. */
@@ -518,7 +522,7 @@ html[data-theme-shift] *::after { transition: none !important; }
 }
 .project__media {
   margin: 0; overflow: hidden;
-  border: 1px solid #000; border-radius: 0;
+  border-radius: 0;
   background: var(--surface);
 }
 .project__media img { display: block; width: 100%; height: auto; }
